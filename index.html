@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HelpHalo | Anonymous Community Assistance</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="logo">H</span> HelpHalo</a>
+  <span class="tagline">HELP WITHOUT EXPOSING IDENTITY</span>
+</header>
+<main class="container">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">COMMUNITY • SAFETY • PRIVACY</p>
+      <h1>A little help can<br><span>make a big difference.</span></h1>
+      <p class="intro">Request assistance anonymously at public events. No account and no continuous location tracking.</p>
+      <div class="pills"><span>● Temporary ID</span><span>● Zone-based help</span><span>● Verified responders</span></div>
+    </div>
+    <div class="hero-card">
+      <div class="pulse"></div>
+      <p class="eyebrow">HOW IT WORKS</p>
+      <h3>Ask. Match. Help.</h3>
+      <ol><li>Send an anonymous request</li><li>AI-style rules prioritize the request</li><li>A volunteer or staff member responds</li></ol>
+      <small>Demo prototype — use fictional information only.</small>
+    </div>
+  </section>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="request">Request Help</button>
+    <button class="tab" data-tab="volunteer">Volunteer Desk</button>
+    <button class="tab" data-tab="admin">Admin Overview</button>
+  </nav>
+
+  <section id="request" class="panel active">
+    <div class="section-head"><div><p class="eyebrow">ANONYMOUS REQUEST</p><h2>What help do you need?</h2></div><span class="status-dot">System online</span></div>
+    <form id="helpForm" class="form-grid">
+      <label>Type of assistance
+        <select id="category" required>
+          <option value="Medical">Medical assistance</option>
+          <option value="Lost Person">Lost person / family assistance</option>
+          <option value="Directions">Directions</option>
+          <option value="Safety">Safety concern</option>
+          <option value="Other">Other help</option>
+        </select>
+      </label>
+      <label>Event zone
+        <select id="zone" required>
+          <option value="">Select a zone</option><option>Zone A - Main Stage</option><option>Zone B - Food Court</option>
+          <option>Zone C - Entrance</option><option>Zone D - Parking</option><option>Zone E - Help Desk</option>
+        </select>
+      </label>
+      <label class="full">Briefly describe the help needed
+        <textarea id="message" rows="4" maxlength="300" placeholder="Please describe what happened. Do not enter your name, phone number or address." required></textarea>
+      </label>
+      <div class="privacy-note full">🔒 Your demo request uses a random ticket ID. Do not enter sensitive personal or medical details.</div>
+      <button class="primary full" type="submit">Submit anonymous request <span>→</span></button>
+    </form>
+    <div id="confirmation" class="confirmation hidden" aria-live="polite"></div>
+  </section>
+
+  <section id="volunteer" class="panel">
+    <div class="section-head"><div><p class="eyebrow">RESPONDER WORKSPACE</p><h2>Volunteer Desk</h2></div><button class="secondary" onclick="loadRequests()">Refresh ↻</button></div>
+    <p class="muted">Demo view for authorized event volunteers. In a real deployment, add staff login and verification.</p>
+    <div id="volunteerList" class="request-list"></div>
+  </section>
+
+  <section id="admin" class="panel">
+    <div class="section-head"><div><p class="eyebrow">EVENT CONTROL</p><h2>Admin Overview</h2></div><button class="secondary" onclick="loadRequests()">Refresh ↻</button></div>
+    <div class="stats">
+      <div class="stat"><span>Total requests</span><strong id="totalCount">0</strong></div>
+      <div class="stat"><span>High priority</span><strong id="highCount">0</strong></div>
+      <div class="stat"><span>Open requests</span><strong id="openCount">0</strong></div>
+      <div class="stat"><span>Completed</span><strong id="doneCount">0</strong></div>
+    </div>
+    <div id="adminList" class="request-list"></div>
+  </section>
+  <footer>HelpHalo prototype • Privacy-first community assistance • Not for real emergency dispatch</footer>
+</main>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>
